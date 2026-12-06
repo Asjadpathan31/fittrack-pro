@@ -2,7 +2,7 @@ name: FitTrack Pro CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'fix/**']
     paths:
       - "backend/**"
       - "frontend/**"
