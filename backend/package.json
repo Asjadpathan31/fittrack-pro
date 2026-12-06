@@ -1,16 +1,13 @@
 {
-  "name": "backend",
+  "name": "fittrack-pro-api",
   "version": "1.0.0",
   "description": "FitTrack Pro Backend API - Node.js + Express + MongoDB",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
-    "dev" : "node server.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --check server.js && node --check middleware/auth.js && node --check models/User.js && node --check models/Workout.js && node --check models/Progress.js && node --check routes/auth.js && node --check routes/workouts.js && node --check routes/progress.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
