@@ -1,58 +1,38 @@
 # FitTrack Pro
 
-A fitness-tracking web application with a React frontend and an Express API. The project is organized as two separate applications: `frontend/` and `backend/`.
+A fitness tracking web application with a React frontend and an Express + MongoDB API. It supports account registration/login, workout logging, workout history and weight progress tracking.
 
-## Current architecture
+## Architecture
 
-| Area | Implementation |
+| Layer | Stack |
 |---|---|
-| Frontend | React (Create React App), React Router, Recharts, Axios |
+| Frontend | React, React Router, Recharts, Axios |
 | Backend | Node.js, Express |
-| Database | MongoDB via Mongoose |
-| Authentication | JWT-based API routes |
-| UI | React components, Framer Motion, Lucide icons |
-
-## Repository structure
-
-```text
-fittrack-pro/
-├── frontend/   # React application
-│   ├── public/
-│   ├── src/
-│   └── package.json
-└── backend/    # Express API
-    ├── middleware/
-    ├── models/
-    ├── routes/
-    ├── server.js
-    └── package.json
-```
+| Database | MongoDB / Mongoose |
+| Authentication | JWT |
 
 ## Run locally
 
-### 1. Start the backend
+### 1. Start MongoDB
+
+Use a local MongoDB server or a MongoDB connection string you control.
+
+### 2. Backend
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a local `.env` file in `backend/` with:
-
-```env
-MONGO_URI=mongodb://127.0.0.1:27017/fittrack
-PORT=5000
-```
-
-Then start the API:
+Copy `backend/.env.example` to `backend/.env` and set `MONGO_URI` and a long random `JWT_SECRET`. Then:
 
 ```bash
 npm run dev
 ```
 
-The API uses MongoDB. Make sure a local MongoDB service is running, or use a MongoDB connection string you control.
+The API runs at `http://localhost:5000`; health check: `/health`.
 
-### 2. Start the frontend
+### 3. Frontend
 
 In a second terminal:
 
@@ -62,24 +42,36 @@ npm install
 npm start
 ```
 
-Create React App serves the frontend at `http://localhost:3000` by default.
+The frontend runs at `http://localhost:3000`. To use a hosted API, set `REACT_APP_API_URL` to the API base URL ending in `/api`.
 
-## API areas
+## Free deployment blueprint
 
-The backend mounts route groups under:
+`render.yaml` defines:
+- a free Node/Express API service;
+- a free static React frontend;
+- generated JWT secret;
+- a required `MONGO_URI` environment variable.
 
-- `/api/auth`
-- `/api/workouts`
-- `/api/progress`
+To deploy, connect the repository to Render and create a Blueprint deployment. You must supply a MongoDB connection string. MongoDB Atlas offers a free tier in eligible regions/plans; verify its current limits before relying on it. The Blueprint does not create an Atlas account or supply database credentials.
 
-The API root responds at `/` with a simple running-status message.
+Free Render web services can sleep while idle. The app's data lives in MongoDB, not the service filesystem.
 
-## Important notes
+## Checks
 
-- The frontend and backend have separate package manifests; there is no root-level `npm install` workflow.
-- Configure secrets and database URLs locally. Never commit `.env` files or real credentials.
-- The backend package currently has no automated test script configured.
-- Feature descriptions should be checked against the current implementation before treating this project as production-ready.
+From `backend/` run:
+
+```bash
+npm test
+```
+
+This runs Node syntax checks across the API server, middleware, models and routes. It is not a substitute for an end-to-end test against a configured MongoDB instance.
+
+## Security notes
+
+- Never commit `.env` or real connection strings.
+- Use a unique, strong `JWT_SECRET` in every deployed environment.
+- CORS is restricted to `FRONTEND_ORIGINS`; update it if the deployed frontend URL changes.
+- Do not use this learning project as a medical device or for emergency/clinical decisions.
 
 ## Author
 
