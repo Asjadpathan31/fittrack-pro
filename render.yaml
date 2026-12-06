@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: fittrack-pro-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_ORIGINS
+        value: https://fittrack-pro.onrender.com,http://localhost:3000
+
+  - type: static
+    name: fittrack-pro
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: build
+    envVars:
+      - key: REACT_APP_API_URL
+        value: https://fittrack-pro-api.onrender.com/api
